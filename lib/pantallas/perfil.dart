@@ -1,49 +1,5 @@
 import 'package:flutter/material.dart';
 
-// --- WIDGET PARA EL TÍTULO SUPERIOR ---
-Widget tituloSuperior() {
-  return Container(
-    width: double.infinity,
-    color: const Color(0xFF0D47A1), // Azul fuerte
-    padding: const EdgeInsets.symmetric(vertical: 10),
-    alignment: Alignment.center,
-    child: const Text(
-      "Joel Delgado 6j",
-      style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-    ),
-  );
-}
-
-// --- BARRA DE NAVEGACIÓN PERSONALIZADA ---
-Widget barraInferiorCustom(BuildContext context) {
-  return Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      const Divider(color: Colors.black, thickness: 8, height: 8), 
-      Container(
-        color: Colors.white,
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            const Icon(Icons.medication_rounded, size: 30, color: Colors.black),
-            const Icon(Icons.hourglass_empty, size: 30, color: Colors.black),
-            const Icon(Icons.access_time, size: 30, color: Colors.black),
-            Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle, 
-                border: Border.all(color: Colors.black, width: 2)
-              ),
-              child: const Icon(Icons.person, size: 25, color: Colors.black),
-            ),
-          ],
-        ),
-      ),
-    ],
-  );
-}
-
-// --- PÁGINA 1: MI PERFIL ---
 class PaginaPerfil extends StatelessWidget {
   const PaginaPerfil({super.key});
 
@@ -88,9 +44,7 @@ class PaginaPerfil extends StatelessWidget {
                 children: [
                   Text("Medicamentos", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
                   Divider(),
-                  Text("Ibuprofeno"), 
-                  Text("Quetorolaco"), 
-                  Text("Mexapin"),
+                  Text("Ibuprofeno"), Text("Quetorolaco"), Text("Mexapin"),
                 ],
               ),
             ),
@@ -113,4 +67,44 @@ class PaginaPerfil extends StatelessWidget {
       ),
     );
   }
+}
+
+// --- TÍTULO SUPERIOR ---
+Widget tituloSuperior() {
+  return Container(
+    width: double.infinity,
+    color: const Color(0xFF0D47A1),
+    padding: const EdgeInsets.symmetric(vertical: 10),
+    alignment: Alignment.center,
+    child: const Text(
+      "Joel Delgado 6j",
+      style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+    ),
+  );
+}
+
+// --- BARRA INFERIOR ---
+Widget barraInferiorCustom(BuildContext context) {
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const Divider(color: Colors.black, thickness: 8, height: 8), 
+      Container(
+        color: Colors.white,
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            const Icon(Icons.medication_rounded, size: 30, color: Colors.black),
+            const Icon(Icons.hourglass_empty, size: 30, color: Colors.black),
+            const Icon(Icons.access_time, size: 30, color: Colors.black),
+            Container(
+              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.black, width: 2)),
+              child: const Icon(Icons.person, size: 25, color: Colors.black),
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
 }
